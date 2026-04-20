@@ -1,0 +1,226 @@
+[p GLOBOPT AUTOSTATIC IEEE_FLT IEEE_DBL LFSROK EMI_WORD ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 18F4331 ]
+[d frameptr 4065 ]
+"7 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/__lldiv.c
+[v ___lldiv __lldiv `(ul  1 e 4 0 ]
+"7 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/aldiv.c
+[v ___aldiv __aldiv `(l  1 e 4 0 ]
+"7 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/almod.c
+[v ___almod __almod `(l  1 e 4 0 ]
+"9 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/aodiv.c
+[v ___aodiv __aodiv `(o  1 e 8 0 ]
+"9 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/aomod.c
+[v ___aomod __aomod `(o  1 e 8 0 ]
+"7 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/atdiv.c
+[v ___atdiv __atdiv `(m  1 e 3 0 ]
+"7 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/atmod.c
+[v ___atmod __atmod `(m  1 e 3 0 ]
+"7 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/awdiv.c
+[v ___awdiv __awdiv `(i  1 e 2 0 ]
+"7 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/awmod.c
+[v ___awmod __awmod `(i  1 e 2 0 ]
+"4 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/fleq.c
+[v ___fleq __fleq `(b  1 e 0 0 ]
+"62 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/float.c
+[v ___ftpack __ftpack `(f  1 e 4 0 ]
+"86 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/ftadd.c
+[v ___ftadd __ftadd `(f  1 e 4 0 ]
+"54 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/ftdiv.c
+[v ___ftdiv __ftdiv `(f  1 e 4 0 ]
+"62 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/ftmul.c
+[v ___ftmul __ftmul `(f  1 e 4 0 ]
+"19 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/ftsub.c
+[v ___ftsub __ftsub `(f  1 e 4 0 ]
+"7 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/llmod.c
+[v ___llmod __llmod `(ul  1 e 4 0 ]
+"9 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/lodiv.c
+[v ___lodiv __lodiv `(uo  1 e 8 0 ]
+"9 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/lomod.c
+[v ___lomod __lomod `(uo  1 e 8 0 ]
+"7 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/ltdiv.c
+[v ___ltdiv __ltdiv `(um  1 e 3 0 ]
+"7 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/ltmod.c
+[v ___ltmod __ltmod `(um  1 e 3 0 ]
+"7 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/lwdiv.c
+[v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
+"7 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/lwmod.c
+[v ___lwmod __lwmod `(ui  1 e 2 0 ]
+"10 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"245
+[v ___flsub __flsub `(d  1 e 4 0 ]
+"11 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/sprcdiv.c
+[v ___fldiv __fldiv `(d  1 e 4 0 ]
+"8 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/sprcmul.c
+[v ___flmul __flmul `(d  1 e 4 0 ]
+"15 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/Umul16.c
+[v ___wmul __wmul `(ui  1 e 2 0 ]
+"15 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/Umul24.c
+[v ___tmul __tmul `(um  1 e 3 0 ]
+"15 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/Umul32.c
+[v ___lmul __lmul `(ul  1 e 4 0 ]
+"91 /Applications/microchip/xc8/v3.10/pic/sources/c99/common/Umul64.c
+[v ___omul __omul `(uo  1 e 8 0 ]
+"13 /Users/abilbro/Documents/School/ECE47100/PIC4331-GPS.X/src/main.c
+[v _main main `(v  1 e 1 0 ]
+"5 /Users/abilbro/Documents/School/ECE47100/PIC4331-GPS.X/src/picgps_setup.c
+[v _pic_setup pic_setup `(v  1 e 1 0 ]
+"12
+[v _spi_init spi_init `(v  1 e 1 0 ]
+"37
+[v _adc_init adc_init `(v  1 e 1 0 ]
+"41
+[v _pwm_init pwm_init `(v  1 e 1 0 ]
+"45
+[v _timer_init timer_init `(v  1 e 1 0 ]
+"49
+[v _uart_init uart_init `(v  1 e 1 0 ]
+"53
+[v _i2c_init i2c_init `(v  1 e 1 0 ]
+"57
+[v _init_all init_all `(v  1 e 1 0 ]
+"6 /Users/abilbro/Documents/School/ECE47100/PIC4331-GPS.X/src/xc8_oled.c
+[v _oled_write16 oled_write16 `(v  1 e 1 0 ]
+"31
+[v _oled_writeCMD oled_writeCMD `(v  1 e 1 0 ]
+"35
+[v _oled_writeSTR oled_writeSTR `(v  1 e 1 0 ]
+[s S139 . 1 `uc 1 LATD0 1 0 :1:0 
+`uc 1 LATD1 1 0 :1:1 
+`uc 1 LATD2 1 0 :1:2 
+`uc 1 LATD3 1 0 :1:3 
+`uc 1 LATD4 1 0 :1:4 
+`uc 1 LATD5 1 0 :1:5 
+`uc 1 LATD6 1 0 :1:6 
+`uc 1 LATD7 1 0 :1:7 
+]
+"2113 /Applications/microchip/mplabx/v6.25/packs/Microchip/PIC18Fxxxx_DFP/1.7.171/xc8/pic/include/proc/pic18f4331.h
+[s S148 . 1 `uc 1 LD0 1 0 :1:0 
+`uc 1 LD1 1 0 :1:1 
+`uc 1 LD2 1 0 :1:2 
+`uc 1 LD3 1 0 :1:3 
+`uc 1 LD4 1 0 :1:4 
+`uc 1 LD5 1 0 :1:5 
+`uc 1 LD6 1 0 :1:6 
+`uc 1 LD7 1 0 :1:7 
+]
+[u S157 . 1 `S139 1 . 1 0 `S148 1 . 1 0 ]
+[v _LATDbits LATDbits `VES157  1 e 1 @3980 ]
+[s S99 . 1 `uc 1 TRISD0 1 0 :1:0 
+`uc 1 TRISD1 1 0 :1:1 
+`uc 1 TRISD2 1 0 :1:2 
+`uc 1 TRISD3 1 0 :1:3 
+`uc 1 TRISD4 1 0 :1:4 
+`uc 1 TRISD5 1 0 :1:5 
+`uc 1 TRISD6 1 0 :1:6 
+`uc 1 TRISD7 1 0 :1:7 
+]
+"2969
+[s S108 . 1 `uc 1 RD0 1 0 :1:0 
+`uc 1 RD1 1 0 :1:1 
+`uc 1 RD2 1 0 :1:2 
+`uc 1 RD3 1 0 :1:3 
+`uc 1 RD4 1 0 :1:4 
+`uc 1 RD5 1 0 :1:5 
+`uc 1 RD6 1 0 :1:6 
+`uc 1 RD7 1 0 :1:7 
+]
+[u S117 . 1 `S99 1 . 1 0 `S108 1 . 1 0 ]
+[v _TRISDbits TRISDbits `VES117  1 e 1 @3989 ]
+"6700
+[v _OSCCON OSCCON `VEuc  1 e 1 @4051 ]
+[s S50 . 1 `uc 1 RBIF 1 0 :1:0 
+`uc 1 INT0IF 1 0 :1:1 
+`uc 1 TMR0IF 1 0 :1:2 
+`uc 1 RBIE 1 0 :1:3 
+`uc 1 INT0IE 1 0 :1:4 
+`uc 1 TMR0IE 1 0 :1:5 
+`uc 1 PEIE_GIEL 1 0 :1:6 
+`uc 1 GIE_GIEH 1 0 :1:7 
+]
+"7337
+[s S59 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 INT0F 1 0 :1:1 
+`uc 1 T0IF 1 0 :1:2 
+`uc 1 . 1 0 :1:3 
+`uc 1 INT0E 1 0 :1:4 
+`uc 1 T0IE 1 0 :1:5 
+`uc 1 PEIE 1 0 :1:6 
+`uc 1 GIE 1 0 :1:7 
+]
+[s S68 . 1 `uc 1 . 1 0 :6:0 
+`uc 1 GIEL 1 0 :1:6 
+`uc 1 GIEH 1 0 :1:7 
+]
+[u S72 . 1 `S50 1 . 1 0 `S59 1 . 1 0 `S68 1 . 1 0 ]
+[v _INTCONbits INTCONbits `VES72  1 e 1 @4082 ]
+"13 /Users/abilbro/Documents/School/ECE47100/PIC4331-GPS.X/src/main.c
+[v _main main `(v  1 e 1 0 ]
+{
+"24
+} 0
+"5 /Users/abilbro/Documents/School/ECE47100/PIC4331-GPS.X/src/picgps_setup.c
+[v _pic_setup pic_setup `(v  1 e 1 0 ]
+{
+"10
+} 0
+"35 /Users/abilbro/Documents/School/ECE47100/PIC4331-GPS.X/src/xc8_oled.c
+[v _oled_writeSTR oled_writeSTR `(v  1 e 1 0 ]
+{
+[v oled_writeSTR@str str `*.31Cuc  1 p 1 8 ]
+"40
+} 0
+"57 /Users/abilbro/Documents/School/ECE47100/PIC4331-GPS.X/src/picgps_setup.c
+[v _init_all init_all `(v  1 e 1 0 ]
+{
+"64
+} 0
+"49
+[v _uart_init uart_init `(v  1 e 1 0 ]
+{
+"51
+} 0
+"45
+[v _timer_init timer_init `(v  1 e 1 0 ]
+{
+"47
+} 0
+"12
+[v _spi_init spi_init `(v  1 e 1 0 ]
+{
+"35
+} 0
+"31 /Users/abilbro/Documents/School/ECE47100/PIC4331-GPS.X/src/xc8_oled.c
+[v _oled_writeCMD oled_writeCMD `(v  1 e 1 0 ]
+{
+[v oled_writeCMD@cmd cmd `uc  1 p 1 wreg ]
+[v oled_writeCMD@cmd cmd `uc  1 p 1 wreg ]
+[v oled_writeCMD@cmd cmd `uc  1 p 1 8 ]
+"33
+} 1
+"6
+[v _oled_write16 oled_write16 `(v  1 e 1 0 ]
+{
+"9
+[v oled_write16@i i `i  1 a 2 6 ]
+"6
+[v oled_write16@data data `us  1 p 2 0 ]
+"29
+} 0
+"41 /Users/abilbro/Documents/School/ECE47100/PIC4331-GPS.X/src/picgps_setup.c
+[v _pwm_init pwm_init `(v  1 e 1 0 ]
+{
+"43
+} 0
+"53
+[v _i2c_init i2c_init `(v  1 e 1 0 ]
+{
+"55
+} 0
+"37
+[v _adc_init adc_init `(v  1 e 1 0 ]
+{
+"39
+} 0
