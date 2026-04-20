@@ -5415,10 +5415,11 @@ unsigned char __t3rd16on(void);
 # 9 "src/gnss.c" 2
 # 1 "src/../inc/gnss.h" 1
 
+
 typedef struct {
     float latitude;
     float longitude;
-    uint8_t fix_valid;
+    short fix_valid;
     float speed_knots;
 } GNSS_Data;
 
@@ -5431,21 +5432,22 @@ void GNSS_ProcessSentences(void);
 
 
 
+
+
 typedef struct {
     char data[128];
-    uint8_t head;
-    uint8_t tail;
-    uint8_t full;
+    unsigned short head;
+    unsigned short tail;
+    unsigned short full;
 } RingBuffer;
 
 extern RingBuffer rxBuf;
-extern volatile char nmea_sentence[128];
-extern volatile uint8_t nmea_ready;
+extern char nmea_sentence[128];
 
 void RingBuffer_Init(RingBuffer *buf);
 void RingBuffer_Put(RingBuffer *buf, char c);
 char RingBuffer_Get(RingBuffer *buf);
-uint8_t RingBuffer_Available(RingBuffer *buf);
+short RingBuffer_Available(RingBuffer *buf);
 # 11 "src/gnss.c" 2
 # 1 "/Applications/microchip/xc8/v3.10/pic/include/c99/string.h" 1 3
 # 25 "/Applications/microchip/xc8/v3.10/pic/include/c99/string.h" 3
@@ -5506,161 +5508,8 @@ size_t strxfrm_l (char *restrict, const char *restrict, size_t, locale_t);
 void *memccpy (void *restrict, const void *restrict, int, size_t);
 # 12 "src/gnss.c" 2
 
-# 1 "/Applications/microchip/xc8/v3.10/pic/include/c99/stdio.h" 1 3
-# 24 "/Applications/microchip/xc8/v3.10/pic/include/c99/stdio.h" 3
-# 1 "/Applications/microchip/xc8/v3.10/pic/include/c99/bits/alltypes.h" 1 3
-# 12 "/Applications/microchip/xc8/v3.10/pic/include/c99/bits/alltypes.h" 3
-typedef void * va_list[1];
-
-
-
-
-typedef void * __isoc_va_list[1];
-# 143 "/Applications/microchip/xc8/v3.10/pic/include/c99/bits/alltypes.h" 3
-typedef __int24 ssize_t;
-# 255 "/Applications/microchip/xc8/v3.10/pic/include/c99/bits/alltypes.h" 3
-typedef long long off_t;
-# 409 "/Applications/microchip/xc8/v3.10/pic/include/c99/bits/alltypes.h" 3
-typedef struct _IO_FILE FILE;
-# 25 "/Applications/microchip/xc8/v3.10/pic/include/c99/stdio.h" 2 3
-# 52 "/Applications/microchip/xc8/v3.10/pic/include/c99/stdio.h" 3
-typedef union _G_fpos64_t {
- char __opaque[16];
- double __align;
-} fpos_t;
-
-extern FILE *const stdin;
-extern FILE *const stdout;
-extern FILE *const stderr;
-
-
-
-
-
-FILE *fopen(const char *restrict, const char *restrict);
-FILE *freopen(const char *restrict, const char *restrict, FILE *restrict);
-int fclose(FILE *);
-
-int remove(const char *);
-int rename(const char *, const char *);
-
-int feof(FILE *);
-int ferror(FILE *);
-int fflush(FILE *);
-void clearerr(FILE *);
-
-int fseek(FILE *, long, int);
-long ftell(FILE *);
-void rewind(FILE *);
-
-int fgetpos(FILE *restrict, fpos_t *restrict);
-int fsetpos(FILE *, const fpos_t *);
-
-size_t fread(void *restrict, size_t, size_t, FILE *restrict);
-size_t fwrite(const void *restrict, size_t, size_t, FILE *restrict);
-
-int fgetc(FILE *);
-int getc(FILE *);
-int getchar(void);
-
-
-
-
-
-int ungetc(int, FILE *);
-int getch(void);
-
-int fputc(int, FILE *);
-int putc(int, FILE *);
-int putchar(int);
-
-
-
-
-
-void putch(char);
-
-char *fgets(char *restrict, int, FILE *restrict);
-
-char *gets(char *);
-
-
-int fputs(const char *restrict, FILE *restrict);
-int puts(const char *);
-
-__attribute__((__format__(__printf__, 1, 2)))
-int printf(const char *restrict, ...);
-__attribute__((__format__(__printf__, 2, 3)))
-int fprintf(FILE *restrict, const char *restrict, ...);
-__attribute__((__format__(__printf__, 2, 3)))
-int sprintf(char *restrict, const char *restrict, ...);
-__attribute__((__format__(__printf__, 3, 4)))
-int snprintf(char *restrict, size_t, const char *restrict, ...);
-
-__attribute__((__format__(__printf__, 1, 0)))
-int vprintf(const char *restrict, __isoc_va_list);
-int vfprintf(FILE *restrict, const char *restrict, __isoc_va_list);
-__attribute__((__format__(__printf__, 2, 0)))
-int vsprintf(char *restrict, const char *restrict, __isoc_va_list);
-__attribute__((__format__(__printf__, 3, 0)))
-int vsnprintf(char *restrict, size_t, const char *restrict, __isoc_va_list);
-
-__attribute__((__format__(__scanf__, 1, 2)))
-int scanf(const char *restrict, ...);
-__attribute__((__format__(__scanf__, 2, 3)))
-int fscanf(FILE *restrict, const char *restrict, ...);
-__attribute__((__format__(__scanf__, 2, 3)))
-int sscanf(const char *restrict, const char *restrict, ...);
-
-__attribute__((__format__(__scanf__, 1, 0)))
-int vscanf(const char *restrict, __isoc_va_list);
-int vfscanf(FILE *restrict, const char *restrict, __isoc_va_list);
-__attribute__((__format__(__scanf__, 2, 0)))
-int vsscanf(const char *restrict, const char *restrict, __isoc_va_list);
-
-void perror(const char *);
-
-int setvbuf(FILE *restrict, char *restrict, int, size_t);
-void setbuf(FILE *restrict, char *restrict);
-
-char *tmpnam(char *);
-FILE *tmpfile(void);
-
-
-
-
-FILE *fmemopen(void *restrict, size_t, const char *restrict);
-FILE *open_memstream(char **, size_t *);
-FILE *fdopen(int, const char *);
-FILE *popen(const char *, const char *);
-int pclose(FILE *);
-int fileno(FILE *);
-int fseeko(FILE *, off_t, int);
-off_t ftello(FILE *);
-int dprintf(int, const char *restrict, ...);
-int vdprintf(int, const char *restrict, __isoc_va_list);
-void flockfile(FILE *);
-int ftrylockfile(FILE *);
-void funlockfile(FILE *);
-int getc_unlocked(FILE *);
-int getchar_unlocked(void);
-int putc_unlocked(int, FILE *);
-int putchar_unlocked(int);
-ssize_t getdelim(char **restrict, size_t *restrict, int, FILE *restrict);
-ssize_t getline(char **restrict, size_t *restrict, FILE *restrict);
-int renameat(int, const char *, int, const char *);
-char *ctermid(char *);
-
-
-
-
-
-
-
-char *tempnam(const char *, const char *);
-# 14 "src/gnss.c" 2
-
 GNSS_Data gnss = {0};
+extern char nmea_sentence[128];
 
 
 static float nmea_to_decimal(const char *field) {
@@ -5671,12 +5520,12 @@ static float nmea_to_decimal(const char *field) {
     return deg + (min / 60.0f);
 }
 
-static uint8_t nmea_checksum_valid(const char *sentence) {
-    uint8_t calc = 0;
+static unsigned short nmea_checksum_valid(const char *sentence) {
+    unsigned short calc = 0;
     const char *p = sentence + 1;
     while (*p && *p != '*') calc ^= *p++;
     if (*p != '*') return 0;
-    uint8_t received = (uint8_t)(long)__strtoxl(p + 1,((void*)0),16,1);
+    unsigned short received = (unsigned short)(long)__strtoxl(p + 1,((void*)0),16,1);
     return (calc == received);
 }
 
@@ -5685,7 +5534,7 @@ static void parse_sentence(char *buf) {
     if (!nmea_checksum_valid(buf)) return;
 
     char *fields[20];
-    uint8_t n = 0;
+    unsigned short n = 0;
     char *p = buf;
     fields[n++] = p;
     while (*p && n < 20) {
@@ -5705,16 +5554,14 @@ static void parse_sentence(char *buf) {
             gnss.longitude = nmea_to_decimal(fields[5]);
             if (fields[6][0] == 'W') gnss.longitude = -gnss.longitude;
             gnss.speed_knots = strtof(fields[7],0);
-            printf("Lat:%f \nLong:%f", gnss.latitude, gnss.longitude);
         }
     }
 }
 
 
 void GNSS_ProcessSentences(void) {
-    static char sentence[128];
-    static uint8_t idx = 0;
-    static uint8_t in_sentence = 0;
+    static unsigned short idx = 0;
+    static unsigned short in_sentence = 0;
 
     while (RingBuffer_Available(&rxBuf)) {
         char c = RingBuffer_Get(&rxBuf);
@@ -5723,11 +5570,11 @@ void GNSS_ProcessSentences(void) {
             in_sentence = 1;
         }
         if (in_sentence) {
-            sentence[idx++] = c;
+            nmea_sentence[idx++] = c;
             if (idx >= 128 - 1) { in_sentence = 0; idx = 0; }
             if (c == '\n') {
-                sentence[idx] = '\0';
-                parse_sentence(sentence);
+                nmea_sentence[idx] = '\0';
+                parse_sentence(nmea_sentence);
                 in_sentence = 0;
                 idx = 0;
             }

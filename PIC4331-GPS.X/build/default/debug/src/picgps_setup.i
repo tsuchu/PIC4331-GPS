@@ -5519,8 +5519,7 @@ void uart_init(void) {
 
 
 
-    SPBRG = 51;
-
+    SPBRG = 25;
 
 
     PIE1bits.RCIE = 1;

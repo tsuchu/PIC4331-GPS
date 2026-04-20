@@ -16,6 +16,8 @@
 
 
 # 1 "src/../inc/nmea_buffer.h" 1
+
+
 # 1 "/Applications/microchip/xc8/v3.10/pic/include/xc.h" 1 3
 # 18 "/Applications/microchip/xc8/v3.10/pic/include/xc.h" 3
 extern const char __xc8_OPTIM_SPEED;
@@ -5414,25 +5416,24 @@ __attribute__((__unsupported__("The READTIMER" "3" "() macro is not available wi
 unsigned char __t1rd16on(void);
 unsigned char __t3rd16on(void);
 # 34 "/Applications/microchip/xc8/v3.10/pic/include/xc.h" 2 3
-# 2 "src/../inc/nmea_buffer.h" 2
+# 4 "src/../inc/nmea_buffer.h" 2
 
 
 
 typedef struct {
     char data[128];
-    uint8_t head;
-    uint8_t tail;
-    uint8_t full;
+    unsigned short head;
+    unsigned short tail;
+    unsigned short full;
 } RingBuffer;
 
 extern RingBuffer rxBuf;
-extern volatile char nmea_sentence[128];
-extern volatile uint8_t nmea_ready;
+extern char nmea_sentence[128];
 
 void RingBuffer_Init(RingBuffer *buf);
 void RingBuffer_Put(RingBuffer *buf, char c);
 char RingBuffer_Get(RingBuffer *buf);
-uint8_t RingBuffer_Available(RingBuffer *buf);
+short RingBuffer_Available(RingBuffer *buf);
 # 10 "src/nmea_buffer.c" 2
 # 1 "/Applications/microchip/xc8/v3.10/pic/include/c99/string.h" 1 3
 # 25 "/Applications/microchip/xc8/v3.10/pic/include/c99/string.h" 3
@@ -5494,8 +5495,7 @@ void *memccpy (void *restrict, const void *restrict, int, size_t);
 # 11 "src/nmea_buffer.c" 2
 
 RingBuffer rxBuf;
-volatile char nmea_sentence[128];
-volatile uint8_t nmea_ready = 0;
+char nmea_sentence[128];
 
 void RingBuffer_Init(RingBuffer *buf) {
     buf->head = 0;
@@ -5515,7 +5515,7 @@ char RingBuffer_Get(RingBuffer *buf) {
     buf->tail = (buf->tail + 1) % 128;
     return c;
 }
-uint8_t RingBuffer_Available(RingBuffer *buf) {
+short RingBuffer_Available(RingBuffer *buf) {
     if (buf->full) return 128;
     return (buf->head - buf->tail + 128) % 128;
 }

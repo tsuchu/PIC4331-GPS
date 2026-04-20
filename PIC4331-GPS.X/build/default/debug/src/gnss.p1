@@ -1,7 +1,7 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"2 src/../inc/gnss.h
-[; ;src/../inc/gnss.h: 2: typedef struct {
-[s S338 `f 1 `f 1 `uc 1 `f 1 ]
+"3 src/../inc/gnss.h
+[; ;src/../inc/gnss.h: 3: typedef struct {
+[s S338 `f 1 `f 1 `s 1 `f 1 ]
 [n S338 . latitude longitude fix_valid speed_knots ]
 "31 /Applications/microchip/xc8/v3.10/pic/include/c99/stdlib.h
 [; ;/Applications/microchip/xc8/v3.10/pic/include/c99/stdlib.h: 31: float strtof (const char *restrict, char **restrict);
@@ -12,22 +12,22 @@ Version 4.0 HI-TECH Software Intermediate Code
 "40 /Applications/microchip/xc8/v3.10/pic/include/c99/string.h
 [; ;/Applications/microchip/xc8/v3.10/pic/include/c99/string.h: 40: int strncmp (const char *, const char *, size_t);
 [v _strncmp `(i ~T0 @X0 0 ef3`*Cuc`*Cuc`ui ]
-"117 /Applications/microchip/xc8/v3.10/pic/include/c99/stdio.h
-[; ;/Applications/microchip/xc8/v3.10/pic/include/c99/stdio.h: 117: int printf(const char *restrict, ...);
-[v _printf `(i ~T0 @X0 0 ev`*Cuc ]
-"5 src/../inc/nmea_buffer.h
-[; ;src/../inc/nmea_buffer.h: 5: typedef struct {
-[s S339 `uc -> 128 `i `uc 1 `uc 1 `uc 1 ]
+"7 src/../inc/nmea_buffer.h
+[; ;src/../inc/nmea_buffer.h: 7: typedef struct {
+[s S339 `uc -> 128 `i `us 1 `us 1 `us 1 ]
 [n S339 . data head tail full ]
-"18
-[; ;src/../inc/nmea_buffer.h: 18: char RingBuffer_Get(RingBuffer *buf);
-[v _RingBuffer_Get `(uc ~T0 @X0 0 ef1`*S339 ]
-"12
-[; ;src/../inc/nmea_buffer.h: 12: extern RingBuffer rxBuf;
-[v _rxBuf `S339 ~T0 @X0 0 e ]
 "19
-[; ;src/../inc/nmea_buffer.h: 19: uint8_t RingBuffer_Available(RingBuffer *buf);
-[v _RingBuffer_Available `(uc ~T0 @X0 0 ef1`*S339 ]
+[; ;src/../inc/nmea_buffer.h: 19: char RingBuffer_Get(RingBuffer *buf);
+[v _RingBuffer_Get `(uc ~T0 @X0 0 ef1`*S339 ]
+"14
+[; ;src/../inc/nmea_buffer.h: 14: extern RingBuffer rxBuf;
+[v _rxBuf `S339 ~T0 @X0 0 e ]
+"14 src/gnss.c
+[; ;src/gnss.c: 14: extern char nmea_sentence[128];
+[v _nmea_sentence `uc ~T0 @X0 -> 0 `x e ]
+"20 src/../inc/nmea_buffer.h
+[; ;src/../inc/nmea_buffer.h: 20: short RingBuffer_Available(RingBuffer *buf);
+[v _RingBuffer_Available `(s ~T0 @X0 0 ef1`*S339 ]
 "52 /Applications/microchip/mplabx/v6.25/packs/Microchip/PIC18Fxxxx_DFP/1.7.171/xc8/pic/include/proc/pic18f4331.h
 [; ;/Applications/microchip/mplabx/v6.25/packs/Microchip/PIC18Fxxxx_DFP/1.7.171/xc8/pic/include/proc/pic18f4331.h: 52: __asm("DFLTCON equ 0F60h");
 [; <" DFLTCON equ 0F60h ;# ">
@@ -568,8 +568,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 "7614
 [; ;/Applications/microchip/mplabx/v6.25/packs/Microchip/PIC18Fxxxx_DFP/1.7.171/xc8/pic/include/proc/pic18f4331.h: 7614: __asm("TOSU equ 0FFFh");
 [; <" TOSU equ 0FFFh ;# ">
-"15 src/gnss.c
-[; ;src/gnss.c: 15: GNSS_Data gnss = {0};
+"13 src/gnss.c
+[; ;src/gnss.c: 13: GNSS_Data gnss = {0};
 [v _gnss `S338 ~T0 @X0 1 e ]
 [i _gnss
 :U ..
@@ -578,276 +578,268 @@ Version 4.0 HI-TECH Software Intermediate Code
 ..
 ..
 ]
-"18
-[; ;src/gnss.c: 18: static float nmea_to_decimal(const char *field) {
+"17
+[; ;src/gnss.c: 17: static float nmea_to_decimal(const char *field) {
 [v _nmea_to_decimal `(f ~T0 @X0 1 sf1`*Cuc ]
 {
 [e :U _nmea_to_decimal ]
 [v _field `*Cuc ~T0 @X0 1 r1 ]
 [f ]
-"19
-[; ;src/gnss.c: 19:     if (!field || field[0] == '\0') return 0.0f;
-[e $ ! || ! != _field -> -> 0 `i `*Cuc == -> *U + _field * -> -> 0 `i `x -> -> # *U _field `i `x `ui -> 0 `ui 344  ]
+"18
+[; ;src/gnss.c: 18:     if (!field || field[0] == '\0') return 0.0f;
+[e $ ! || ! != _field -> -> 0 `i `*Cuc == -> *U + _field * -> -> 0 `i `x -> -> # *U _field `i `x `ui -> 0 `ui 342  ]
 [e ) -> .0.0 `f ]
-[e $UE 343  ]
-[e :U 344 ]
-"20
-[; ;src/gnss.c: 20:     float raw = strtof(field,0);
+[e $UE 341  ]
+[e :U 342 ]
+"19
+[; ;src/gnss.c: 19:     float raw = strtof(field,0);
 [v _raw `f ~T0 @X0 1 a ]
 [e = _raw ( _strtof (2 , _field -> -> 0 `i `**uc ]
-"21
-[; ;src/gnss.c: 21:     int deg = (int)(raw / 100);
+"20
+[; ;src/gnss.c: 20:     int deg = (int)(raw / 100);
 [v _deg `i ~T0 @X0 1 a ]
 [e = _deg -> / _raw -> -> 100 `i `f `i ]
-"22
-[; ;src/gnss.c: 22:     float min = raw - (deg * 100);
+"21
+[; ;src/gnss.c: 21:     float min = raw - (deg * 100);
 [v _min `f ~T0 @X0 1 a ]
 [e = _min - _raw -> * _deg -> 100 `i `f ]
-"23
-[; ;src/gnss.c: 23:     return deg + (min / 60.0f);
+"22
+[; ;src/gnss.c: 22:     return deg + (min / 60.0f);
 [e ) + -> _deg `f / _min -> .60.0 `f ]
-[e $UE 343  ]
-"24
-[; ;src/gnss.c: 24: }
-[e :UE 343 ]
+[e $UE 341  ]
+"23
+[; ;src/gnss.c: 23: }
+[e :UE 341 ]
 }
-"26
-[; ;src/gnss.c: 26: static uint8_t nmea_checksum_valid(const char *sentence) {
-[v _nmea_checksum_valid `(uc ~T0 @X0 1 sf1`*Cuc ]
+"25
+[; ;src/gnss.c: 25: static unsigned short nmea_checksum_valid(const char *sentence) {
+[v _nmea_checksum_valid `(us ~T0 @X0 1 sf1`*Cuc ]
 {
 [e :U _nmea_checksum_valid ]
 [v _sentence `*Cuc ~T0 @X0 1 r1 ]
 [f ]
+"26
+[; ;src/gnss.c: 26:     unsigned short calc = 0;
+[v _calc `us ~T0 @X0 1 a ]
+[e = _calc -> -> 0 `i `us ]
 "27
-[; ;src/gnss.c: 27:     uint8_t calc = 0;
-[v _calc `uc ~T0 @X0 1 a ]
-[e = _calc -> -> 0 `i `uc ]
-"28
-[; ;src/gnss.c: 28:     const char *p = sentence + 1;
+[; ;src/gnss.c: 27:     const char *p = sentence + 1;
 [v _p `*Cuc ~T0 @X0 1 a ]
 [e = _p + _sentence * -> -> 1 `i `x -> -> # *U _sentence `i `x ]
-"29
-[; ;src/gnss.c: 29:     while (*p && *p != '*') calc ^= *p++;
-[e $U 346  ]
-[e :U 347 ]
-[e =^ _calc -> *U ++ _p * -> -> 1 `i `x -> -> # *U _p `i `x `uc ]
+"28
+[; ;src/gnss.c: 28:     while (*p && *p != '*') calc ^= *p++;
+[e $U 344  ]
+[e :U 345 ]
+[e =^ _calc -> *U ++ _p * -> -> 1 `i `x -> -> # *U _p `i `x `us ]
+[e :U 344 ]
+[e $ && != -> *U _p `i -> 0 `i != -> *U _p `ui -> 42 `ui 345  ]
 [e :U 346 ]
-[e $ && != -> *U _p `i -> 0 `i != -> *U _p `ui -> 42 `ui 347  ]
-[e :U 348 ]
+"29
+[; ;src/gnss.c: 29:     if (*p != '*') return 0;
+[e $ ! != -> *U _p `ui -> 42 `ui 347  ]
+[e ) -> -> 0 `i `us ]
+[e $UE 343  ]
+[e :U 347 ]
 "30
-[; ;src/gnss.c: 30:     if (*p != '*') return 0;
-[e $ ! != -> *U _p `ui -> 42 `ui 349  ]
-[e ) -> -> 0 `i `uc ]
-[e $UE 345  ]
-[e :U 349 ]
+[; ;src/gnss.c: 30:     unsigned short received = (unsigned short)(long)__strtoxl(p + 1,((void*)0),16,1);
+[v _received `us ~T0 @X0 1 a ]
+[e = _received -> -> ( ___strtoxl (4 , , , + _p * -> -> 1 `i `x -> -> # *U _p `i `x -> -> -> 0 `i `*v `**uc -> 16 `i -> -> 1 `i `uc `l `us ]
 "31
-[; ;src/gnss.c: 31:     uint8_t received = (uint8_t)(long)__strtoxl(p + 1,((void*)0),16,1);
-[v _received `uc ~T0 @X0 1 a ]
-[e = _received -> -> ( ___strtoxl (4 , , , + _p * -> -> 1 `i `x -> -> # *U _p `i `x -> -> -> 0 `i `*v `**uc -> 16 `i -> -> 1 `i `uc `l `uc ]
+[; ;src/gnss.c: 31:     return (calc == received);
+[e ) -> -> == -> _calc `ui -> _received `ui `i `us ]
+[e $UE 343  ]
 "32
-[; ;src/gnss.c: 32:     return (calc == received);
-[e ) -> -> == -> _calc `i -> _received `i `i `uc ]
-[e $UE 345  ]
-"33
-[; ;src/gnss.c: 33: }
-[e :UE 345 ]
+[; ;src/gnss.c: 32: }
+[e :UE 343 ]
 }
-"36
-[; ;src/gnss.c: 36: static void parse_sentence(char *buf) {
+"35
+[; ;src/gnss.c: 35: static void parse_sentence(char *buf) {
 [v _parse_sentence `(v ~T0 @X0 1 sf1`*uc ]
 {
 [e :U _parse_sentence ]
 [v _buf `*uc ~T0 @X0 1 r1 ]
 [f ]
-"37
-[; ;src/gnss.c: 37:     if (!nmea_checksum_valid(buf)) return;
-[e $ ! ! != -> ( _nmea_checksum_valid (1 -> _buf `*Cuc `i -> 0 `i 351  ]
-[e $UE 350  ]
-[e :U 351 ]
-"39
-[; ;src/gnss.c: 39:     char *fields[20];
+"36
+[; ;src/gnss.c: 36:     if (!nmea_checksum_valid(buf)) return;
+[e $ ! ! != -> ( _nmea_checksum_valid (1 -> _buf `*Cuc `ui -> -> 0 `i `ui 349  ]
+[e $UE 348  ]
+[e :U 349 ]
+"38
+[; ;src/gnss.c: 38:     char *fields[20];
 [v _fields `*uc ~T0 @X0 -> 20 `i a ]
+"39
+[; ;src/gnss.c: 39:     unsigned short n = 0;
+[v _n `us ~T0 @X0 1 a ]
+[e = _n -> -> 0 `i `us ]
 "40
-[; ;src/gnss.c: 40:     uint8_t n = 0;
-[v _n `uc ~T0 @X0 1 a ]
-[e = _n -> -> 0 `i `uc ]
-"41
-[; ;src/gnss.c: 41:     char *p = buf;
+[; ;src/gnss.c: 40:     char *p = buf;
 [v _p `*uc ~T0 @X0 1 a ]
 [e = _p _buf ]
+"41
+[; ;src/gnss.c: 41:     fields[n++] = p;
+[e = *U + &U _fields * -> ++ _n -> -> 1 `i `us `ux -> -> # *U &U _fields `ui `ux _p ]
 "42
-[; ;src/gnss.c: 42:     fields[n++] = p;
-[e = *U + &U _fields * -> ++ _n -> -> 1 `i `uc `ux -> -> # *U &U _fields `ui `ux _p ]
+[; ;src/gnss.c: 42:     while (*p && n < 20) {
+[e $U 350  ]
+[e :U 351 ]
+{
 "43
-[; ;src/gnss.c: 43:     while (*p && n < 20) {
-[e $U 352  ]
-[e :U 353 ]
+[; ;src/gnss.c: 43:         if (*p == ',' || *p == '*') {
+[e $ ! || == -> *U _p `ui -> 44 `ui == -> *U _p `ui -> 42 `ui 353  ]
 {
 "44
-[; ;src/gnss.c: 44:         if (*p == ',' || *p == '*') {
-[e $ ! || == -> *U _p `ui -> 44 `ui == -> *U _p `ui -> 42 `ui 355  ]
-{
-"45
-[; ;src/gnss.c: 45:             *p = '\0';
+[; ;src/gnss.c: 44:             *p = '\0';
 [e = *U _p -> -> 0 `ui `uc ]
+"45
+[; ;src/gnss.c: 45:             fields[n++] = p + 1;
+[e = *U + &U _fields * -> ++ _n -> -> 1 `i `us `ux -> -> # *U &U _fields `ui `ux + _p * -> -> 1 `i `x -> -> # *U _p `i `x ]
 "46
-[; ;src/gnss.c: 46:             fields[n++] = p + 1;
-[e = *U + &U _fields * -> ++ _n -> -> 1 `i `uc `ux -> -> # *U &U _fields `ui `ux + _p * -> -> 1 `i `x -> -> # *U _p `i `x ]
+[; ;src/gnss.c: 46:         }
+}
+[e :U 353 ]
 "47
-[; ;src/gnss.c: 47:         }
+[; ;src/gnss.c: 47:         p++;
+[e ++ _p * -> -> 1 `i `x -> -> # *U _p `i `x ]
+"48
+[; ;src/gnss.c: 48:     }
+}
+[e :U 350 ]
+"42
+[; ;src/gnss.c: 42:     while (*p && n < 20) {
+[e $ && != -> *U _p `i -> 0 `i < -> _n `ui -> -> 20 `i `ui 351  ]
+[e :U 352 ]
+"51
+[; ;src/gnss.c: 51:     if (strncmp(fields[0], "$GNRMC", 6) == 0 && n >= 9) {
+[e $ ! && == ( _strncmp (3 , , -> *U + &U _fields * -> -> -> 0 `i `ui `ux -> -> # *U &U _fields `ui `ux `*Cuc :s 1C -> -> 6 `i `ui -> 0 `i >= -> _n `ui -> -> 9 `i `ui 354  ]
+{
+"52
+[; ;src/gnss.c: 52:         gnss.fix_valid = (fields[2][0] == 'A') ? 1 : 0;
+[e = . _gnss 2 -> ? == -> *U + *U + &U _fields * -> -> -> 2 `i `ui `ux -> -> # *U &U _fields `ui `ux * -> -> -> 0 `i `ui `ux -> -> # *U *U + &U _fields * -> -> -> 2 `i `ui `ux -> -> # *U &U _fields `ui `ux `ui `ux `ui -> 65 `ui : -> 1 `i -> 0 `i `s ]
+"53
+[; ;src/gnss.c: 53:         if (gnss.fix_valid) {
+[e $ ! != -> . _gnss 2 `i -> 0 `i 355  ]
+{
+"54
+[; ;src/gnss.c: 54:             gnss.latitude = nmea_to_decimal(fields[3]);
+[e = . _gnss 0 ( _nmea_to_decimal (1 -> *U + &U _fields * -> -> -> 3 `i `ui `ux -> -> # *U &U _fields `ui `ux `*Cuc ]
+"55
+[; ;src/gnss.c: 55:             if (fields[4][0] == 'S') gnss.latitude = -gnss.latitude;
+[e $ ! == -> *U + *U + &U _fields * -> -> -> 4 `i `ui `ux -> -> # *U &U _fields `ui `ux * -> -> -> 0 `i `ui `ux -> -> # *U *U + &U _fields * -> -> -> 4 `i `ui `ux -> -> # *U &U _fields `ui `ux `ui `ux `ui -> 83 `ui 356  ]
+[e = . _gnss 0 -U . _gnss 0 ]
+[e :U 356 ]
+"56
+[; ;src/gnss.c: 56:             gnss.longitude = nmea_to_decimal(fields[5]);
+[e = . _gnss 1 ( _nmea_to_decimal (1 -> *U + &U _fields * -> -> -> 5 `i `ui `ux -> -> # *U &U _fields `ui `ux `*Cuc ]
+"57
+[; ;src/gnss.c: 57:             if (fields[6][0] == 'W') gnss.longitude = -gnss.longitude;
+[e $ ! == -> *U + *U + &U _fields * -> -> -> 6 `i `ui `ux -> -> # *U &U _fields `ui `ux * -> -> -> 0 `i `ui `ux -> -> # *U *U + &U _fields * -> -> -> 6 `i `ui `ux -> -> # *U &U _fields `ui `ux `ui `ux `ui -> 87 `ui 357  ]
+[e = . _gnss 1 -U . _gnss 1 ]
+[e :U 357 ]
+"58
+[; ;src/gnss.c: 58:             gnss.speed_knots = strtof(fields[7],0);
+[e = . _gnss 3 ( _strtof (2 , -> *U + &U _fields * -> -> -> 7 `i `ui `ux -> -> # *U &U _fields `ui `ux `*Cuc -> -> 0 `i `**uc ]
+"59
+[; ;src/gnss.c: 59:         }
 }
 [e :U 355 ]
-"48
-[; ;src/gnss.c: 48:         p++;
-[e ++ _p * -> -> 1 `i `x -> -> # *U _p `i `x ]
-"49
-[; ;src/gnss.c: 49:     }
-}
-[e :U 352 ]
-"43
-[; ;src/gnss.c: 43:     while (*p && n < 20) {
-[e $ && != -> *U _p `i -> 0 `i < -> _n `i -> 20 `i 353  ]
-[e :U 354 ]
-"52
-[; ;src/gnss.c: 52:     if (strncmp(fields[0], "$GNRMC", 6) == 0 && n >= 9) {
-[e $ ! && == ( _strncmp (3 , , -> *U + &U _fields * -> -> -> 0 `i `ui `ux -> -> # *U &U _fields `ui `ux `*Cuc :s 1C -> -> 6 `i `ui -> 0 `i >= -> _n `i -> 9 `i 356  ]
-{
-"53
-[; ;src/gnss.c: 53:         gnss.fix_valid = (fields[2][0] == 'A') ? 1 : 0;
-[e = . _gnss 2 -> ? == -> *U + *U + &U _fields * -> -> -> 2 `i `ui `ux -> -> # *U &U _fields `ui `ux * -> -> -> 0 `i `ui `ux -> -> # *U *U + &U _fields * -> -> -> 2 `i `ui `ux -> -> # *U &U _fields `ui `ux `ui `ux `ui -> 65 `ui : -> 1 `i -> 0 `i `uc ]
-"54
-[; ;src/gnss.c: 54:         if (gnss.fix_valid) {
-[e $ ! != -> . _gnss 2 `i -> 0 `i 357  ]
-{
-"55
-[; ;src/gnss.c: 55:             gnss.latitude = nmea_to_decimal(fields[3]);
-[e = . _gnss 0 ( _nmea_to_decimal (1 -> *U + &U _fields * -> -> -> 3 `i `ui `ux -> -> # *U &U _fields `ui `ux `*Cuc ]
-"56
-[; ;src/gnss.c: 56:             if (fields[4][0] == 'S') gnss.latitude = -gnss.latitude;
-[e $ ! == -> *U + *U + &U _fields * -> -> -> 4 `i `ui `ux -> -> # *U &U _fields `ui `ux * -> -> -> 0 `i `ui `ux -> -> # *U *U + &U _fields * -> -> -> 4 `i `ui `ux -> -> # *U &U _fields `ui `ux `ui `ux `ui -> 83 `ui 358  ]
-[e = . _gnss 0 -U . _gnss 0 ]
-[e :U 358 ]
-"57
-[; ;src/gnss.c: 57:             gnss.longitude = nmea_to_decimal(fields[5]);
-[e = . _gnss 1 ( _nmea_to_decimal (1 -> *U + &U _fields * -> -> -> 5 `i `ui `ux -> -> # *U &U _fields `ui `ux `*Cuc ]
-"58
-[; ;src/gnss.c: 58:             if (fields[6][0] == 'W') gnss.longitude = -gnss.longitude;
-[e $ ! == -> *U + *U + &U _fields * -> -> -> 6 `i `ui `ux -> -> # *U &U _fields `ui `ux * -> -> -> 0 `i `ui `ux -> -> # *U *U + &U _fields * -> -> -> 6 `i `ui `ux -> -> # *U &U _fields `ui `ux `ui `ux `ui -> 87 `ui 359  ]
-[e = . _gnss 1 -U . _gnss 1 ]
-[e :U 359 ]
-"59
-[; ;src/gnss.c: 59:             gnss.speed_knots = strtof(fields[7],0);
-[e = . _gnss 3 ( _strtof (2 , -> *U + &U _fields * -> -> -> 7 `i `ui `ux -> -> # *U &U _fields `ui `ux `*Cuc -> -> 0 `i `**uc ]
 "60
-[; ;src/gnss.c: 60:             printf("Lat:%f \nLong:%f", gnss.latitude, gnss.longitude);
-[e ( _printf , , (. :s 2C -> . _gnss 0 `d -> . _gnss 1 `d ]
+[; ;src/gnss.c: 60:     }
+}
+[e :U 354 ]
 "61
-[; ;src/gnss.c: 61:         }
+[; ;src/gnss.c: 61: }
+[e :UE 348 ]
 }
-[e :U 357 ]
-"62
-[; ;src/gnss.c: 62:     }
-}
-[e :U 356 ]
-"63
-[; ;src/gnss.c: 63: }
-[e :UE 350 ]
-}
-"66
-[; ;src/gnss.c: 66: void GNSS_ProcessSentences(void) {
+"64
+[; ;src/gnss.c: 64: void GNSS_ProcessSentences(void) {
 [v _GNSS_ProcessSentences `(v ~T0 @X0 1 ef ]
 {
 [e :U _GNSS_ProcessSentences ]
 [f ]
-"67
-[; ;src/gnss.c: 67:     static char sentence[128];
-[v F3482 `uc ~T0 @X0 -> 128 `i s sentence ]
+"65
+[; ;src/gnss.c: 65:     static unsigned short idx = 0;
+[v F3161 `us ~T0 @X0 1 s idx ]
+[i F3161
+-> -> 0 `i `us
+]
+"66
+[; ;src/gnss.c: 66:     static unsigned short in_sentence = 0;
+[v F3162 `us ~T0 @X0 1 s in_sentence ]
+[i F3162
+-> -> 0 `i `us
+]
 "68
-[; ;src/gnss.c: 68:     static uint8_t idx = 0;
-[v F3483 `uc ~T0 @X0 1 s idx ]
-[i F3483
--> -> 0 `i `uc
-]
-"69
-[; ;src/gnss.c: 69:     static uint8_t in_sentence = 0;
-[v F3484 `uc ~T0 @X0 1 s in_sentence ]
-[i F3484
--> -> 0 `i `uc
-]
-"71
-[; ;src/gnss.c: 71:     while (RingBuffer_Available(&rxBuf)) {
-[e $U 361  ]
-[e :U 362 ]
+[; ;src/gnss.c: 68:     while (RingBuffer_Available(&rxBuf)) {
+[e $U 359  ]
+[e :U 360 ]
 {
-"72
-[; ;src/gnss.c: 72:         char c = RingBuffer_Get(&rxBuf);
+"69
+[; ;src/gnss.c: 69:         char c = RingBuffer_Get(&rxBuf);
 [v _c `uc ~T0 @X0 1 a ]
 [e = _c ( _RingBuffer_Get (1 &U _rxBuf ]
-"73
-[; ;src/gnss.c: 73:         if (c == '$') {
-[e $ ! == -> _c `ui -> 36 `ui 364  ]
+"70
+[; ;src/gnss.c: 70:         if (c == '$') {
+[e $ ! == -> _c `ui -> 36 `ui 362  ]
 {
+"71
+[; ;src/gnss.c: 71:             idx = 0;
+[e = F3161 -> -> 0 `i `us ]
+"72
+[; ;src/gnss.c: 72:             in_sentence = 1;
+[e = F3162 -> -> 1 `i `us ]
+"73
+[; ;src/gnss.c: 73:         }
+}
+[e :U 362 ]
 "74
-[; ;src/gnss.c: 74:             idx = 0;
-[e = F3483 -> -> 0 `i `uc ]
+[; ;src/gnss.c: 74:         if (in_sentence) {
+[e $ ! != -> F3162 `ui -> -> 0 `i `ui 363  ]
+{
 "75
-[; ;src/gnss.c: 75:             in_sentence = 1;
-[e = F3484 -> -> 1 `i `uc ]
+[; ;src/gnss.c: 75:             nmea_sentence[idx++] = c;
+[e = *U + &U _nmea_sentence * -> ++ F3161 -> -> 1 `i `us `ux -> -> # *U &U _nmea_sentence `ui `ux _c ]
 "76
-[; ;src/gnss.c: 76:         }
+[; ;src/gnss.c: 76:             if (idx >= 128 - 1) { in_sentence = 0; idx = 0; }
+[e $ ! >= -> F3161 `ui -> - -> 128 `i -> 1 `i `ui 364  ]
+{
+[e = F3162 -> -> 0 `i `us ]
+[e = F3161 -> -> 0 `i `us ]
 }
 [e :U 364 ]
 "77
-[; ;src/gnss.c: 77:         if (in_sentence) {
-[e $ ! != -> F3484 `i -> 0 `i 365  ]
+[; ;src/gnss.c: 77:             if (c == '\n') {
+[e $ ! == -> _c `ui -> 10 `ui 365  ]
 {
 "78
-[; ;src/gnss.c: 78:             sentence[idx++] = c;
-[e = *U + &U F3482 * -> ++ F3483 -> -> 1 `i `uc `ux -> -> # *U &U F3482 `ui `ux _c ]
+[; ;src/gnss.c: 78:                 nmea_sentence[idx] = '\0';
+[e = *U + &U _nmea_sentence * -> F3161 `ux -> -> # *U &U _nmea_sentence `ui `ux -> -> 0 `ui `uc ]
 "79
-[; ;src/gnss.c: 79:             if (idx >= 128 - 1) { in_sentence = 0; idx = 0; }
-[e $ ! >= -> F3483 `i - -> 128 `i -> 1 `i 366  ]
-{
-[e = F3484 -> -> 0 `i `uc ]
-[e = F3483 -> -> 0 `i `uc ]
-}
-[e :U 366 ]
+[; ;src/gnss.c: 79:                 parse_sentence(nmea_sentence);
+[e ( _parse_sentence (1 &U _nmea_sentence ]
 "80
-[; ;src/gnss.c: 80:             if (c == '\n') {
-[e $ ! == -> _c `ui -> 10 `ui 367  ]
-{
+[; ;src/gnss.c: 80:                 in_sentence = 0;
+[e = F3162 -> -> 0 `i `us ]
 "81
-[; ;src/gnss.c: 81:                 sentence[idx] = '\0';
-[e = *U + &U F3482 * -> F3483 `ux -> -> # *U &U F3482 `ui `ux -> -> 0 `ui `uc ]
+[; ;src/gnss.c: 81:                 idx = 0;
+[e = F3161 -> -> 0 `i `us ]
 "82
-[; ;src/gnss.c: 82:                 parse_sentence(sentence);
-[e ( _parse_sentence (1 &U F3482 ]
-"83
-[; ;src/gnss.c: 83:                 in_sentence = 0;
-[e = F3484 -> -> 0 `i `uc ]
-"84
-[; ;src/gnss.c: 84:                 idx = 0;
-[e = F3483 -> -> 0 `i `uc ]
-"85
-[; ;src/gnss.c: 85:             }
-}
-[e :U 367 ]
-"86
-[; ;src/gnss.c: 86:         }
+[; ;src/gnss.c: 82:             }
 }
 [e :U 365 ]
-"87
-[; ;src/gnss.c: 87:     }
+"83
+[; ;src/gnss.c: 83:         }
 }
-[e :U 361 ]
-"71
-[; ;src/gnss.c: 71:     while (RingBuffer_Available(&rxBuf)) {
-[e $ != -> ( _RingBuffer_Available (1 &U _rxBuf `i -> 0 `i 362  ]
 [e :U 363 ]
-"89
-[; ;src/gnss.c: 89: }
-[e :UE 360 ]
+"84
+[; ;src/gnss.c: 84:     }
 }
-[p f _printf 8396800 ]
-[a 2C 76 97 116 58 37 102 32 10 76 111 110 103 58 37 102 0 ]
+[e :U 359 ]
+"68
+[; ;src/gnss.c: 68:     while (RingBuffer_Available(&rxBuf)) {
+[e $ != -> ( _RingBuffer_Available (1 &U _rxBuf `i -> 0 `i 360  ]
+[e :U 361 ]
+"86
+[; ;src/gnss.c: 86: }
+[e :UE 358 ]
+}
 [a 1C 36 71 78 82 77 67 0 ]

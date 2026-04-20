@@ -5451,16 +5451,60 @@ void oled_write16(uint16_t data);
 void oled_writeCMD(unsigned char cmd);
 void oled_writeSTR(const char* str);
 # 12 "src/main.c" 2
+# 1 "src/../inc/nmea_buffer.h" 1
+
+
+
+
+
+
+typedef struct {
+    char data[128];
+    unsigned short head;
+    unsigned short tail;
+    unsigned short full;
+} RingBuffer;
+
+extern RingBuffer rxBuf;
+extern char nmea_sentence[128];
+
+void RingBuffer_Init(RingBuffer *buf);
+void RingBuffer_Put(RingBuffer *buf, char c);
+char RingBuffer_Get(RingBuffer *buf);
+short RingBuffer_Available(RingBuffer *buf);
+# 13 "src/main.c" 2
+# 1 "src/../inc/gnss.h" 1
+
+
+typedef struct {
+    float latitude;
+    float longitude;
+    short fix_valid;
+    float speed_knots;
+} GNSS_Data;
+
+extern GNSS_Data gnss;
+
+void GNSS_ProcessSentences(void);
+# 14 "src/main.c" 2
 
 void main(void) {
     pic_setup();
     init_all();
+    RingBuffer_Init(&rxBuf);
 
-    oled_writeSTR("Location:");
-    oled_writeCMD(0xC0);
-    oled_writeSTR("Univ. Library");
+    for (;;) {
+        GNSS_ProcessSentences();
 
-    for (;;);
+        oled_writeCMD(0x01);
+        oled_writeCMD(0x02);
+
+
+
+        oled_writeSTR("Building:");
+        oled_writeCMD(0xC0);
+        oled_writeSTR("placeholder");
+    }
 
     return;
 }

@@ -10,8 +10,7 @@
 #include <string.h>
 
 RingBuffer rxBuf;
-volatile char    nmea_sentence[NMEA_BUF_SIZE];
-volatile uint8_t nmea_ready = 0;
+char nmea_sentence[NMEA_BUF_SIZE];
 
 void RingBuffer_Init(RingBuffer *buf) {
     buf->head = 0;
@@ -31,7 +30,7 @@ char RingBuffer_Get(RingBuffer *buf) {
     buf->tail = (buf->tail + 1) % NMEA_BUF_SIZE;
     return c;
 }
-uint8_t RingBuffer_Available(RingBuffer *buf) {
+short RingBuffer_Available(RingBuffer *buf) {
     if (buf->full) return NMEA_BUF_SIZE;
     return (buf->head - buf->tail + NMEA_BUF_SIZE) % NMEA_BUF_SIZE;
 }

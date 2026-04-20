@@ -1,7 +1,7 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"5 src/../inc/nmea_buffer.h
-[; ;src/../inc/nmea_buffer.h: 5: typedef struct {
-[s S338 `uc -> 128 `i `uc 1 `uc 1 `uc 1 ]
+"7 src/../inc/nmea_buffer.h
+[; ;src/../inc/nmea_buffer.h: 7: typedef struct {
+[s S338 `uc -> 128 `i `us 1 `us 1 `us 1 ]
 [n S338 . data head tail full ]
 "52 /Applications/microchip/mplabx/v6.25/packs/Microchip/PIC18Fxxxx_DFP/1.7.171/xc8/pic/include/proc/pic18f4331.h
 [; ;/Applications/microchip/mplabx/v6.25/packs/Microchip/PIC18Fxxxx_DFP/1.7.171/xc8/pic/include/proc/pic18f4331.h: 52: __asm("DFLTCON equ 0F60h");
@@ -547,106 +547,100 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;src/nmea_buffer.c: 12: RingBuffer rxBuf;
 [v _rxBuf `S338 ~T0 @X0 1 e ]
 "13
-[; ;src/nmea_buffer.c: 13: volatile char nmea_sentence[128];
-[v _nmea_sentence `Vuc ~T0 @X0 -> 128 `i e ]
-"14
-[; ;src/nmea_buffer.c: 14: volatile uint8_t nmea_ready = 0;
-[v _nmea_ready `Vuc ~T0 @X0 1 e ]
-[i _nmea_ready
--> -> 0 `i `uc
-]
-"16
-[; ;src/nmea_buffer.c: 16: void RingBuffer_Init(RingBuffer *buf) {
+[; ;src/nmea_buffer.c: 13: char nmea_sentence[128];
+[v _nmea_sentence `uc ~T0 @X0 -> 128 `i e ]
+"15
+[; ;src/nmea_buffer.c: 15: void RingBuffer_Init(RingBuffer *buf) {
 [v _RingBuffer_Init `(v ~T0 @X0 1 ef1`*S338 ]
 {
 [e :U _RingBuffer_Init ]
 [v _buf `*S338 ~T0 @X0 1 r1 ]
 [f ]
+"16
+[; ;src/nmea_buffer.c: 16:     buf->head = 0;
+[e = . *U _buf 1 -> -> 0 `i `us ]
 "17
-[; ;src/nmea_buffer.c: 17:     buf->head = 0;
-[e = . *U _buf 1 -> -> 0 `i `uc ]
+[; ;src/nmea_buffer.c: 17:     buf->tail = 0;
+[e = . *U _buf 2 -> -> 0 `i `us ]
 "18
-[; ;src/nmea_buffer.c: 18:     buf->tail = 0;
-[e = . *U _buf 2 -> -> 0 `i `uc ]
+[; ;src/nmea_buffer.c: 18:     buf->full = 0;
+[e = . *U _buf 3 -> -> 0 `i `us ]
 "19
-[; ;src/nmea_buffer.c: 19:     buf->full = 0;
-[e = . *U _buf 3 -> -> 0 `i `uc ]
-"20
-[; ;src/nmea_buffer.c: 20: }
+[; ;src/nmea_buffer.c: 19: }
 [e :UE 340 ]
 }
-"21
-[; ;src/nmea_buffer.c: 21: void RingBuffer_Put(RingBuffer *buf, char c) {
+"20
+[; ;src/nmea_buffer.c: 20: void RingBuffer_Put(RingBuffer *buf, char c) {
 [v _RingBuffer_Put `(v ~T0 @X0 1 ef2`*S338`uc ]
 {
 [e :U _RingBuffer_Put ]
 [v _buf `*S338 ~T0 @X0 1 r1 ]
 [v _c `uc ~T0 @X0 1 r2 ]
 [f ]
-"22
-[; ;src/nmea_buffer.c: 22:     if (!buf->full) {
-[e $ ! ! != -> . *U _buf 3 `i -> 0 `i 342  ]
+"21
+[; ;src/nmea_buffer.c: 21:     if (!buf->full) {
+[e $ ! ! != -> . *U _buf 3 `ui -> -> 0 `i `ui 342  ]
 {
-"23
-[; ;src/nmea_buffer.c: 23:         buf->data[buf->head] = c;
+"22
+[; ;src/nmea_buffer.c: 22:         buf->data[buf->head] = c;
 [e = *U + &U . *U _buf 0 * -> . *U _buf 1 `ux -> -> # *U &U . *U _buf 0 `ui `ux _c ]
+"23
+[; ;src/nmea_buffer.c: 23:         buf->head = (buf->head + 1) % 128;
+[e = . *U _buf 1 -> % + -> . *U _buf 1 `ui -> -> 1 `i `ui -> -> 128 `i `ui `us ]
 "24
-[; ;src/nmea_buffer.c: 24:         buf->head = (buf->head + 1) % 128;
-[e = . *U _buf 1 -> % + -> . *U _buf 1 `i -> 1 `i -> 128 `i `uc ]
+[; ;src/nmea_buffer.c: 24:         buf->full = (buf->head == buf->tail);
+[e = . *U _buf 3 -> -> == -> . *U _buf 1 `ui -> . *U _buf 2 `ui `i `us ]
 "25
-[; ;src/nmea_buffer.c: 25:         buf->full = (buf->head == buf->tail);
-[e = . *U _buf 3 -> -> == -> . *U _buf 1 `i -> . *U _buf 2 `i `i `uc ]
-"26
-[; ;src/nmea_buffer.c: 26:     }
+[; ;src/nmea_buffer.c: 25:     }
 }
 [e :U 342 ]
-"27
-[; ;src/nmea_buffer.c: 27: }
+"26
+[; ;src/nmea_buffer.c: 26: }
 [e :UE 341 ]
 }
-"28
-[; ;src/nmea_buffer.c: 28: char RingBuffer_Get(RingBuffer *buf) {
+"27
+[; ;src/nmea_buffer.c: 27: char RingBuffer_Get(RingBuffer *buf) {
 [v _RingBuffer_Get `(uc ~T0 @X0 1 ef1`*S338 ]
 {
 [e :U _RingBuffer_Get ]
 [v _buf `*S338 ~T0 @X0 1 r1 ]
 [f ]
-"29
-[; ;src/nmea_buffer.c: 29:     char c = buf->data[buf->tail];
+"28
+[; ;src/nmea_buffer.c: 28:     char c = buf->data[buf->tail];
 [v _c `uc ~T0 @X0 1 a ]
 [e = _c *U + &U . *U _buf 0 * -> . *U _buf 2 `ux -> -> # *U &U . *U _buf 0 `ui `ux ]
+"29
+[; ;src/nmea_buffer.c: 29:     buf->full = 0;
+[e = . *U _buf 3 -> -> 0 `i `us ]
 "30
-[; ;src/nmea_buffer.c: 30:     buf->full = 0;
-[e = . *U _buf 3 -> -> 0 `i `uc ]
+[; ;src/nmea_buffer.c: 30:     buf->tail = (buf->tail + 1) % 128;
+[e = . *U _buf 2 -> % + -> . *U _buf 2 `ui -> -> 1 `i `ui -> -> 128 `i `ui `us ]
 "31
-[; ;src/nmea_buffer.c: 31:     buf->tail = (buf->tail + 1) % 128;
-[e = . *U _buf 2 -> % + -> . *U _buf 2 `i -> 1 `i -> 128 `i `uc ]
-"32
-[; ;src/nmea_buffer.c: 32:     return c;
+[; ;src/nmea_buffer.c: 31:     return c;
 [e ) _c ]
 [e $UE 343  ]
-"33
-[; ;src/nmea_buffer.c: 33: }
+"32
+[; ;src/nmea_buffer.c: 32: }
 [e :UE 343 ]
 }
-"34
-[; ;src/nmea_buffer.c: 34: uint8_t RingBuffer_Available(RingBuffer *buf) {
-[v _RingBuffer_Available `(uc ~T0 @X0 1 ef1`*S338 ]
+"33
+[; ;src/nmea_buffer.c: 33: short RingBuffer_Available(RingBuffer *buf) {
+[v _RingBuffer_Available `(s ~T0 @X0 1 ef1`*S338 ]
 {
 [e :U _RingBuffer_Available ]
 [v _buf `*S338 ~T0 @X0 1 r1 ]
 [f ]
-"35
-[; ;src/nmea_buffer.c: 35:     if (buf->full) return 128;
-[e $ ! != -> . *U _buf 3 `i -> 0 `i 345  ]
-[e ) -> -> 128 `i `uc ]
+"34
+[; ;src/nmea_buffer.c: 34:     if (buf->full) return 128;
+[e $ ! != -> . *U _buf 3 `ui -> -> 0 `i `ui 345  ]
+[e ) -> -> 128 `i `s ]
 [e $UE 344  ]
 [e :U 345 ]
-"36
-[; ;src/nmea_buffer.c: 36:     return (buf->head - buf->tail + 128) % 128;
-[e ) -> % + - -> . *U _buf 1 `i -> . *U _buf 2 `i -> 128 `i -> 128 `i `uc ]
+"35
+[; ;src/nmea_buffer.c: 35:     return (buf->head - buf->tail + 128) % 128;
+[e ) -> % + - -> . *U _buf 1 `ui -> . *U _buf 2 `ui -> -> 128 `i `ui -> -> 128 `i `ui `s ]
 [e $UE 344  ]
-"37
-[; ;src/nmea_buffer.c: 37: }
+"36
+[; ;src/nmea_buffer.c: 36: }
 [e :UE 344 ]
 }

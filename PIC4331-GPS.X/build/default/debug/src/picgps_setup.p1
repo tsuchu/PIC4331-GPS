@@ -1007,205 +1007,205 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;src/picgps_setup.c: 76:     RCSTA = 0x90;
 [e = _RCSTA -> -> 144 `i `uc ]
 "80
-[; ;src/picgps_setup.c: 80:     SPBRG = 51;
-[e = _SPBRG -> -> 51 `i `uc ]
-"84
-[; ;src/picgps_setup.c: 84:     PIE1bits.RCIE = 1;
+[; ;src/picgps_setup.c: 80:     SPBRG = 25;
+[e = _SPBRG -> -> 25 `i `uc ]
+"83
+[; ;src/picgps_setup.c: 83:     PIE1bits.RCIE = 1;
 [e = . . _PIE1bits 0 5 -> -> 1 `i `uc ]
-"85
-[; ;src/picgps_setup.c: 85:     INTCONbits.GIE = 1;
+"84
+[; ;src/picgps_setup.c: 84:     INTCONbits.GIE = 1;
 [e = . . _INTCONbits 1 7 -> -> 1 `i `uc ]
-"86
-[; ;src/picgps_setup.c: 86:     INTCONbits.PEIE = 1;
+"85
+[; ;src/picgps_setup.c: 85:     INTCONbits.PEIE = 1;
 [e = . . _INTCONbits 1 6 -> -> 1 `i `uc ]
-"87
-[; ;src/picgps_setup.c: 87: }
+"86
+[; ;src/picgps_setup.c: 86: }
 [e :UE 342 ]
 }
-"89
-[; ;src/picgps_setup.c: 89: void init_all(void) {
+"88
+[; ;src/picgps_setup.c: 88: void init_all(void) {
 [v _init_all `(v ~T0 @X0 1 ef ]
 {
 [e :U _init_all ]
 [f ]
-"90
-[; ;src/picgps_setup.c: 90:     adc_init();
+"89
+[; ;src/picgps_setup.c: 89:     adc_init();
 [e ( _adc_init ..  ]
-"91
-[; ;src/picgps_setup.c: 91:     spi_init();
+"90
+[; ;src/picgps_setup.c: 90:     spi_init();
 [e ( _spi_init ..  ]
-"92
-[; ;src/picgps_setup.c: 92:     uart_init();
+"91
+[; ;src/picgps_setup.c: 91:     uart_init();
 [e ( _uart_init ..  ]
-"93
-[; ;src/picgps_setup.c: 93:     timer_init();
+"92
+[; ;src/picgps_setup.c: 92:     timer_init();
 [e ( _timer_init ..  ]
-"94
-[; ;src/picgps_setup.c: 94: }
+"93
+[; ;src/picgps_setup.c: 93: }
 [e :UE 343 ]
 }
-"96
-[; ;src/picgps_setup.c: 96: int ADC_Read(void) {
+"95
+[; ;src/picgps_setup.c: 95: int ADC_Read(void) {
 [v _ADC_Read `(i ~T0 @X0 1 ef ]
 {
 [e :U _ADC_Read ]
 [f ]
-"97
-[; ;src/picgps_setup.c: 97:     ADCON0bits.GO = 1;
+"96
+[; ;src/picgps_setup.c: 96:     ADCON0bits.GO = 1;
 [e = . . _ADCON0bits 4 1 -> -> 1 `i `uc ]
-"98
-[; ;src/picgps_setup.c: 98:     while(ADCON0bits.GO);
+"97
+[; ;src/picgps_setup.c: 97:     while(ADCON0bits.GO);
 [e $U 345  ]
 [e :U 346 ]
 [e :U 345 ]
 [e $ != -> . . _ADCON0bits 4 1 `i -> 0 `i 346  ]
 [e :U 347 ]
-"99
-[; ;src/picgps_setup.c: 99:     return ((ADRESH << 8) | ADRESL);
+"98
+[; ;src/picgps_setup.c: 98:     return ((ADRESH << 8) | ADRESL);
 [e ) | << -> _ADRESH `i -> 8 `i -> _ADRESL `i ]
 [e $UE 344  ]
-"100
-[; ;src/picgps_setup.c: 100: }
+"99
+[; ;src/picgps_setup.c: 99: }
 [e :UE 344 ]
 }
-"102
-[; ;src/picgps_setup.c: 102: void PWM_1V(void) {
+"101
+[; ;src/picgps_setup.c: 101: void PWM_1V(void) {
 [v _PWM_1V `(v ~T0 @X0 1 ef ]
 {
 [e :U _PWM_1V ]
 [f ]
-"104
-[; ;src/picgps_setup.c: 104:     PTCON0bits.PTOPS = 0b0000;
+"103
+[; ;src/picgps_setup.c: 103:     PTCON0bits.PTOPS = 0b0000;
 [e = . . _PTCON0bits 0 2 -> -> 0 `i `uc ]
-"105
-[; ;src/picgps_setup.c: 105:     PTCON0bits.PTCKPS = 0b00;
+"104
+[; ;src/picgps_setup.c: 104:     PTCON0bits.PTCKPS = 0b00;
 [e = . . _PTCON0bits 0 1 -> -> 0 `i `uc ]
-"106
-[; ;src/picgps_setup.c: 106:     PTCON0bits.PTMOD = 0b00;
+"105
+[; ;src/picgps_setup.c: 105:     PTCON0bits.PTMOD = 0b00;
 [e = . . _PTCON0bits 0 0 -> -> 0 `i `uc ]
-"109
-[; ;src/picgps_setup.c: 109:     PTPERH = 0;
+"108
+[; ;src/picgps_setup.c: 108:     PTPERH = 0;
 [e = _PTPERH -> -> 0 `i `uc ]
-"110
-[; ;src/picgps_setup.c: 110:     PTPERL = 99;
+"109
+[; ;src/picgps_setup.c: 109:     PTPERL = 99;
 [e = _PTPERL -> -> 99 `i `uc ]
-"113
-[; ;src/picgps_setup.c: 113:     unsigned int duty = 130;
+"112
+[; ;src/picgps_setup.c: 112:     unsigned int duty = 130;
 [v _duty `ui ~T0 @X0 1 a ]
 [e = _duty -> -> 130 `i `ui ]
-"114
-[; ;src/picgps_setup.c: 114:     PDC0H = (duty >> 8) & 0x3F;
+"113
+[; ;src/picgps_setup.c: 113:     PDC0H = (duty >> 8) & 0x3F;
 [e = _PDC0H -> & >> _duty -> 8 `i -> -> 63 `i `ui `uc ]
-"115
-[; ;src/picgps_setup.c: 115:     PDC0L = duty & 0xFF;
+"114
+[; ;src/picgps_setup.c: 114:     PDC0L = duty & 0xFF;
 [e = _PDC0L -> & _duty -> -> 255 `i `ui `uc ]
-"118
-[; ;src/picgps_setup.c: 118:     OVDCONDbits.POVD0 = 1;
+"117
+[; ;src/picgps_setup.c: 117:     OVDCONDbits.POVD0 = 1;
 [e = . . _OVDCONDbits 1 0 -> -> 1 `i `uc ]
-"120
-[; ;src/picgps_setup.c: 120:     OVDCONS = 0b00000000;
+"119
+[; ;src/picgps_setup.c: 119:     OVDCONS = 0b00000000;
 [e = _OVDCONS -> -> 0 `i `uc ]
-"121
-[; ;src/picgps_setup.c: 121:     PWMCON0bits.PWMEN0 = 1;
+"120
+[; ;src/picgps_setup.c: 120:     PWMCON0bits.PWMEN0 = 1;
 [e = . . _PWMCON0bits 1 4 -> -> 1 `i `uc ]
-"123
-[; ;src/picgps_setup.c: 123:     PTCON1bits.PTEN = 1;
+"122
+[; ;src/picgps_setup.c: 122:     PTCON1bits.PTEN = 1;
 [e = . . _PTCON1bits 0 2 -> -> 1 `i `uc ]
-"124
-[; ;src/picgps_setup.c: 124: }
+"123
+[; ;src/picgps_setup.c: 123: }
 [e :UE 348 ]
 }
-"126
-[; ;src/picgps_setup.c: 126: void PWM_2V(void) {
+"125
+[; ;src/picgps_setup.c: 125: void PWM_2V(void) {
 [v _PWM_2V `(v ~T0 @X0 1 ef ]
 {
 [e :U _PWM_2V ]
 [f ]
-"128
-[; ;src/picgps_setup.c: 128:     PTCON0bits.PTOPS = 0b0000;
+"127
+[; ;src/picgps_setup.c: 127:     PTCON0bits.PTOPS = 0b0000;
 [e = . . _PTCON0bits 0 2 -> -> 0 `i `uc ]
-"129
-[; ;src/picgps_setup.c: 129:     PTCON0bits.PTCKPS = 0b00;
+"128
+[; ;src/picgps_setup.c: 128:     PTCON0bits.PTCKPS = 0b00;
 [e = . . _PTCON0bits 0 1 -> -> 0 `i `uc ]
-"130
-[; ;src/picgps_setup.c: 130:     PTCON0bits.PTMOD = 0b00;
+"129
+[; ;src/picgps_setup.c: 129:     PTCON0bits.PTMOD = 0b00;
 [e = . . _PTCON0bits 0 0 -> -> 0 `i `uc ]
-"133
-[; ;src/picgps_setup.c: 133:     PTPERH = 0;
+"132
+[; ;src/picgps_setup.c: 132:     PTPERH = 0;
 [e = _PTPERH -> -> 0 `i `uc ]
-"134
-[; ;src/picgps_setup.c: 134:     PTPERL = 99;
+"133
+[; ;src/picgps_setup.c: 133:     PTPERL = 99;
 [e = _PTPERL -> -> 99 `i `uc ]
-"137
-[; ;src/picgps_setup.c: 137:     unsigned int duty = 260;
+"136
+[; ;src/picgps_setup.c: 136:     unsigned int duty = 260;
 [v _duty `ui ~T0 @X0 1 a ]
 [e = _duty -> -> 260 `i `ui ]
-"138
-[; ;src/picgps_setup.c: 138:     PDC0H = (duty >> 8) & 0x3F;
+"137
+[; ;src/picgps_setup.c: 137:     PDC0H = (duty >> 8) & 0x3F;
 [e = _PDC0H -> & >> _duty -> 8 `i -> -> 63 `i `ui `uc ]
-"139
-[; ;src/picgps_setup.c: 139:     PDC0L = duty & 0xFF;
+"138
+[; ;src/picgps_setup.c: 138:     PDC0L = duty & 0xFF;
 [e = _PDC0L -> & _duty -> -> 255 `i `ui `uc ]
-"142
-[; ;src/picgps_setup.c: 142:     OVDCONDbits.POVD0 = 1;
+"141
+[; ;src/picgps_setup.c: 141:     OVDCONDbits.POVD0 = 1;
 [e = . . _OVDCONDbits 1 0 -> -> 1 `i `uc ]
-"144
-[; ;src/picgps_setup.c: 144:     OVDCONS = 0b00000000;
+"143
+[; ;src/picgps_setup.c: 143:     OVDCONS = 0b00000000;
 [e = _OVDCONS -> -> 0 `i `uc ]
-"145
-[; ;src/picgps_setup.c: 145:     PWMCON0bits.PWMEN0 = 1;
+"144
+[; ;src/picgps_setup.c: 144:     PWMCON0bits.PWMEN0 = 1;
 [e = . . _PWMCON0bits 1 4 -> -> 1 `i `uc ]
-"147
-[; ;src/picgps_setup.c: 147:     PTCON1bits.PTEN = 1;
+"146
+[; ;src/picgps_setup.c: 146:     PTCON1bits.PTEN = 1;
 [e = . . _PTCON1bits 0 2 -> -> 1 `i `uc ]
-"148
-[; ;src/picgps_setup.c: 148: }
+"147
+[; ;src/picgps_setup.c: 147: }
 [e :UE 349 ]
 }
-"150
-[; ;src/picgps_setup.c: 150: void PWM_3V(void) {
+"149
+[; ;src/picgps_setup.c: 149: void PWM_3V(void) {
 [v _PWM_3V `(v ~T0 @X0 1 ef ]
 {
 [e :U _PWM_3V ]
 [f ]
-"152
-[; ;src/picgps_setup.c: 152:     PTCON0bits.PTOPS = 0b0000;
+"151
+[; ;src/picgps_setup.c: 151:     PTCON0bits.PTOPS = 0b0000;
 [e = . . _PTCON0bits 0 2 -> -> 0 `i `uc ]
-"153
-[; ;src/picgps_setup.c: 153:     PTCON0bits.PTCKPS = 0b00;
+"152
+[; ;src/picgps_setup.c: 152:     PTCON0bits.PTCKPS = 0b00;
 [e = . . _PTCON0bits 0 1 -> -> 0 `i `uc ]
-"154
-[; ;src/picgps_setup.c: 154:     PTCON0bits.PTMOD = 0b00;
+"153
+[; ;src/picgps_setup.c: 153:     PTCON0bits.PTMOD = 0b00;
 [e = . . _PTCON0bits 0 0 -> -> 0 `i `uc ]
-"157
-[; ;src/picgps_setup.c: 157:     PTPERH = 0;
+"156
+[; ;src/picgps_setup.c: 156:     PTPERH = 0;
 [e = _PTPERH -> -> 0 `i `uc ]
-"158
-[; ;src/picgps_setup.c: 158:     PTPERL = 99;
+"157
+[; ;src/picgps_setup.c: 157:     PTPERL = 99;
 [e = _PTPERL -> -> 99 `i `uc ]
-"161
-[; ;src/picgps_setup.c: 161:     unsigned int duty = 390;
+"160
+[; ;src/picgps_setup.c: 160:     unsigned int duty = 390;
 [v _duty `ui ~T0 @X0 1 a ]
 [e = _duty -> -> 390 `i `ui ]
-"162
-[; ;src/picgps_setup.c: 162:     PDC0H = (duty >> 8) & 0x3F;
+"161
+[; ;src/picgps_setup.c: 161:     PDC0H = (duty >> 8) & 0x3F;
 [e = _PDC0H -> & >> _duty -> 8 `i -> -> 63 `i `ui `uc ]
-"163
-[; ;src/picgps_setup.c: 163:     PDC0L = duty & 0xFF;
+"162
+[; ;src/picgps_setup.c: 162:     PDC0L = duty & 0xFF;
 [e = _PDC0L -> & _duty -> -> 255 `i `ui `uc ]
-"166
-[; ;src/picgps_setup.c: 166:     OVDCONDbits.POVD0 = 1;
+"165
+[; ;src/picgps_setup.c: 165:     OVDCONDbits.POVD0 = 1;
 [e = . . _OVDCONDbits 1 0 -> -> 1 `i `uc ]
-"168
-[; ;src/picgps_setup.c: 168:     OVDCONS = 0b00000000;
+"167
+[; ;src/picgps_setup.c: 167:     OVDCONS = 0b00000000;
 [e = _OVDCONS -> -> 0 `i `uc ]
-"169
-[; ;src/picgps_setup.c: 169:     PWMCON0bits.PWMEN0 = 1;
+"168
+[; ;src/picgps_setup.c: 168:     PWMCON0bits.PWMEN0 = 1;
 [e = . . _PWMCON0bits 1 4 -> -> 1 `i `uc ]
-"171
-[; ;src/picgps_setup.c: 171:     PTCON1bits.PTEN = 1;
+"170
+[; ;src/picgps_setup.c: 170:     PTCON1bits.PTEN = 1;
 [e = . . _PTCON1bits 0 2 -> -> 1 `i `uc ]
-"172
-[; ;src/picgps_setup.c: 172: }
+"171
+[; ;src/picgps_setup.c: 171: }
 [e :UE 350 ]
 }

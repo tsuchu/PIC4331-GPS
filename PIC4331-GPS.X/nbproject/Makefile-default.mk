@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=src/main.c src/picgps_setup.c src/xc8_oled.c src/buildings.c src/gnss.c src/nmea_buffer.c
+SOURCEFILES_QUOTED_IF_SPACED=src/main.c src/picgps_setup.c src/xc8_oled.c src/buildings.c src/gnss.c src/nmea_buffer.c src/interrupt_manager.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/src/main.p1 ${OBJECTDIR}/src/picgps_setup.p1 ${OBJECTDIR}/src/xc8_oled.p1 ${OBJECTDIR}/src/buildings.p1 ${OBJECTDIR}/src/gnss.p1 ${OBJECTDIR}/src/nmea_buffer.p1
-POSSIBLE_DEPFILES=${OBJECTDIR}/src/main.p1.d ${OBJECTDIR}/src/picgps_setup.p1.d ${OBJECTDIR}/src/xc8_oled.p1.d ${OBJECTDIR}/src/buildings.p1.d ${OBJECTDIR}/src/gnss.p1.d ${OBJECTDIR}/src/nmea_buffer.p1.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/src/main.p1 ${OBJECTDIR}/src/picgps_setup.p1 ${OBJECTDIR}/src/xc8_oled.p1 ${OBJECTDIR}/src/buildings.p1 ${OBJECTDIR}/src/gnss.p1 ${OBJECTDIR}/src/nmea_buffer.p1 ${OBJECTDIR}/src/interrupt_manager.p1
+POSSIBLE_DEPFILES=${OBJECTDIR}/src/main.p1.d ${OBJECTDIR}/src/picgps_setup.p1.d ${OBJECTDIR}/src/xc8_oled.p1.d ${OBJECTDIR}/src/buildings.p1.d ${OBJECTDIR}/src/gnss.p1.d ${OBJECTDIR}/src/nmea_buffer.p1.d ${OBJECTDIR}/src/interrupt_manager.p1.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/src/main.p1 ${OBJECTDIR}/src/picgps_setup.p1 ${OBJECTDIR}/src/xc8_oled.p1 ${OBJECTDIR}/src/buildings.p1 ${OBJECTDIR}/src/gnss.p1 ${OBJECTDIR}/src/nmea_buffer.p1
+OBJECTFILES=${OBJECTDIR}/src/main.p1 ${OBJECTDIR}/src/picgps_setup.p1 ${OBJECTDIR}/src/xc8_oled.p1 ${OBJECTDIR}/src/buildings.p1 ${OBJECTDIR}/src/gnss.p1 ${OBJECTDIR}/src/nmea_buffer.p1 ${OBJECTDIR}/src/interrupt_manager.p1
 
 # Source Files
-SOURCEFILES=src/main.c src/picgps_setup.c src/xc8_oled.c src/buildings.c src/gnss.c src/nmea_buffer.c
+SOURCEFILES=src/main.c src/picgps_setup.c src/xc8_oled.c src/buildings.c src/gnss.c src/nmea_buffer.c src/interrupt_manager.c
 
 
 
@@ -136,6 +136,14 @@ ${OBJECTDIR}/src/nmea_buffer.p1: src/nmea_buffer.c  nbproject/Makefile-${CND_CON
 	@-${MV} ${OBJECTDIR}/src/nmea_buffer.d ${OBJECTDIR}/src/nmea_buffer.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/src/nmea_buffer.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
+${OBJECTDIR}/src/interrupt_manager.p1: src/interrupt_manager.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}/src" 
+	@${RM} ${OBJECTDIR}/src/interrupt_manager.p1.d 
+	@${RM} ${OBJECTDIR}/src/interrupt_manager.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1  -mdebugger=pickit5   -mdfp="${DFP_DIR}/xc8"  -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto     -o ${OBJECTDIR}/src/interrupt_manager.p1 src/interrupt_manager.c 
+	@-${MV} ${OBJECTDIR}/src/interrupt_manager.d ${OBJECTDIR}/src/interrupt_manager.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/src/interrupt_manager.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
 else
 ${OBJECTDIR}/src/main.p1: src/main.c  nbproject/Makefile-${CND_CONF}.mk 
 	@${MKDIR} "${OBJECTDIR}/src" 
@@ -184,6 +192,14 @@ ${OBJECTDIR}/src/nmea_buffer.p1: src/nmea_buffer.c  nbproject/Makefile-${CND_CON
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto     -o ${OBJECTDIR}/src/nmea_buffer.p1 src/nmea_buffer.c 
 	@-${MV} ${OBJECTDIR}/src/nmea_buffer.d ${OBJECTDIR}/src/nmea_buffer.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/src/nmea_buffer.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
+${OBJECTDIR}/src/interrupt_manager.p1: src/interrupt_manager.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}/src" 
+	@${RM} ${OBJECTDIR}/src/interrupt_manager.p1.d 
+	@${RM} ${OBJECTDIR}/src/interrupt_manager.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto     -o ${OBJECTDIR}/src/interrupt_manager.p1 src/interrupt_manager.c 
+	@-${MV} ${OBJECTDIR}/src/interrupt_manager.d ${OBJECTDIR}/src/interrupt_manager.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/src/interrupt_manager.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
 endif
 

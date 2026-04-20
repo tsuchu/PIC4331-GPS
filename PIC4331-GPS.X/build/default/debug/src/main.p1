@@ -6,12 +6,25 @@ Version 4.0 HI-TECH Software Intermediate Code
 "17
 [; ;src/../inc/picgps_setup.h: 17: void init_all(void);
 [v _init_all `(v ~T0 @X0 0 ef ]
-"10 src/../inc/xc8_oled.h
-[; ;src/../inc/xc8_oled.h: 10: void oled_writeSTR(const char* str);
-[v _oled_writeSTR `(v ~T0 @X0 0 ef1`*Cuc ]
-"9
+"7 src/../inc/nmea_buffer.h
+[; ;src/../inc/nmea_buffer.h: 7: typedef struct {
+[s S338 `uc -> 128 `i `us 1 `us 1 `us 1 ]
+[n S338 . data head tail full ]
+"17
+[; ;src/../inc/nmea_buffer.h: 17: void RingBuffer_Init(RingBuffer *buf);
+[v _RingBuffer_Init `(v ~T0 @X0 0 ef1`*S338 ]
+"14
+[; ;src/../inc/nmea_buffer.h: 14: extern RingBuffer rxBuf;
+[v _rxBuf `S338 ~T0 @X0 0 e ]
+"12 src/../inc/gnss.h
+[; ;src/../inc/gnss.h: 12: void GNSS_ProcessSentences(void);
+[v _GNSS_ProcessSentences `(v ~T0 @X0 0 ef ]
+"9 src/../inc/xc8_oled.h
 [; ;src/../inc/xc8_oled.h: 9: void oled_writeCMD(unsigned char cmd);
 [v _oled_writeCMD `(v ~T0 @X0 0 ef1`uc ]
+"10
+[; ;src/../inc/xc8_oled.h: 10: void oled_writeSTR(const char* str);
+[v _oled_writeSTR `(v ~T0 @X0 0 ef1`*Cuc ]
 "52 /Applications/microchip/mplabx/v6.25/packs/Microchip/PIC18Fxxxx_DFP/1.7.171/xc8/pic/include/proc/pic18f4331.h
 [; ;/Applications/microchip/mplabx/v6.25/packs/Microchip/PIC18Fxxxx_DFP/1.7.171/xc8/pic/include/proc/pic18f4331.h: 52: __asm("DFLTCON equ 0F60h");
 [; <" DFLTCON equ 0F60h ;# ">
@@ -561,40 +574,56 @@ Version 4.0 HI-TECH Software Intermediate Code
 "7
 [p x LVP  =  OFF ]
 [v $root$_main `(v ~T0 @X0 0 e ]
-"13 src/main.c
-[; ;src/main.c: 13: void main(void) {
+"15 src/main.c
+[; ;src/main.c: 15: void main(void) {
 [v _main `(v ~T0 @X0 1 ef ]
 {
 [e :U _main ]
 [f ]
-"14
-[; ;src/main.c: 14:     pic_setup();
+"16
+[; ;src/main.c: 16:     pic_setup();
 [e ( _pic_setup ..  ]
-"15
-[; ;src/main.c: 15:     init_all();
-[e ( _init_all ..  ]
 "17
-[; ;src/main.c: 17:     oled_writeSTR("Location:");
-[e ( _oled_writeSTR (1 :s 1C ]
+[; ;src/main.c: 17:     init_all();
+[e ( _init_all ..  ]
 "18
-[; ;src/main.c: 18:     oled_writeCMD(0xC0);
-[e ( _oled_writeCMD (1 -> -> 192 `i `uc ]
-"19
-[; ;src/main.c: 19:     oled_writeSTR("Univ. Library");
-[e ( _oled_writeSTR (1 :s 2C ]
-"21
-[; ;src/main.c: 21:     for (;;);
+[; ;src/main.c: 18:     RingBuffer_Init(&rxBuf);
+[e ( _RingBuffer_Init (1 &U _rxBuf ]
+"20
+[; ;src/main.c: 20:     for (;;) {
 {
-[e :U 339 ]
-[e $U 339  ]
-[e :U 340 ]
-}
+[e :U 341 ]
+{
+"21
+[; ;src/main.c: 21:         GNSS_ProcessSentences();
+[e ( _GNSS_ProcessSentences ..  ]
 "23
-[; ;src/main.c: 23:     return;
-[e $UE 338  ]
+[; ;src/main.c: 23:         oled_writeCMD(0x01);
+[e ( _oled_writeCMD (1 -> -> 1 `i `uc ]
 "24
-[; ;src/main.c: 24: }
-[e :UE 338 ]
+[; ;src/main.c: 24:         oled_writeCMD(0x02);
+[e ( _oled_writeCMD (1 -> -> 2 `i `uc ]
+"28
+[; ;src/main.c: 28:         oled_writeSTR("Building:");
+[e ( _oled_writeSTR (1 :s 1C ]
+"29
+[; ;src/main.c: 29:         oled_writeCMD(0xC0);
+[e ( _oled_writeCMD (1 -> -> 192 `i `uc ]
+"30
+[; ;src/main.c: 30:         oled_writeSTR("placeholder");
+[e ( _oled_writeSTR (1 :s 2C ]
+"31
+[; ;src/main.c: 31:     }
 }
-[a 2C 85 110 105 118 46 32 76 105 98 114 97 114 121 0 ]
-[a 1C 76 111 99 97 116 105 111 110 58 0 ]
+[e $U 341  ]
+[e :U 342 ]
+}
+"33
+[; ;src/main.c: 33:     return;
+[e $UE 340  ]
+"34
+[; ;src/main.c: 34: }
+[e :UE 340 ]
+}
+[a 2C 112 108 97 99 101 104 111 108 100 101 114 0 ]
+[a 1C 66 117 105 108 100 105 110 103 58 0 ]

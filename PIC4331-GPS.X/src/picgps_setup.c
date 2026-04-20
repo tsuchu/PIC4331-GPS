@@ -75,8 +75,8 @@ void uart_init(void) {
     TXSTA = 0x24;
     RCSTA = 0x90;
 
-    // Baud rate: 9600 @ 8 MHz
-    // = 4,000,000 / (16 * 9600) - 1 = 51
+    // Baud rate: 9600 @ 4 MHz
+    // = 4,000,000 / (16 * 9600) - 1 ~= 25
     SPBRG = 25;
     
     // Enable RX interrupt

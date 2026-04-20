@@ -30,6 +30,7 @@
       <itemPath>src/buildings.c</itemPath>
       <itemPath>src/gnss.c</itemPath>
       <itemPath>src/nmea_buffer.c</itemPath>
+      <itemPath>src/interrupt_manager.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>
